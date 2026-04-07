@@ -1,0 +1,297 @@
+# AXE Work Wear — Weekly Lead Generation Process
+**Run every Sunday at 8:00 PM | Managed by ideaBoss | Version 1.0**
+
+> **How to trigger manually:** Open Cowork or Claude Code and say: "Run the AXE Work Wear weekly lead generation process." Then point Claude to this file.
+
+---
+
+## PRE-RUN CHECKLIST
+
+Before starting, confirm:
+- [ ] Today's date (use for file naming and dashboard entry)
+- [ ] CLAUDE.md is loaded and up to date
+- [ ] Agent prompt is loaded: `03_Documentation/axe-workwear-lead-gen-prompt.md`
+- [ ] Dashboard is loaded to scan for prior leads: `01_Dashboard/axe-workwear-lead-dashboard.html`
+- [ ] GitHub PAT is available (stored securely — never committed to repo)
+
+---
+
+## STEP 1 — LOAD CONTEXT FILES
+
+Read the following two files in full before any research begins:
+
+1. **`03_Documentation/axe-workwear-lead-gen-prompt.md`** — Full agent spec: target audience, discovery channels, scoring formula, differentiators, quality guardrails
+2. **`01_Dashboard/axe-workwear-lead-dashboard.html`** — Scan the `const RUNS` JavaScript block to extract all leads from all prior runs. Build a deduplication list. Any company name or email that appears in a prior run date must not be regenerated.
+
+**On first run:** The dashboard `const RUNS` will be empty — no deduplication burden. Begin accumulating the historical record from this run forward.
+
+---
+
+## STEP 2 — RESEARCH NEW LEADS
+
+Research and identify exactly 25 new leads. Follow the full process defined in the agent spec:
+
+**Segment selection:** Choose 3-5 industry segments from the 21-segment list. Check prior run dates in the dashboard to avoid repeating the same segments used in the last 2-3 runs.
+
+**Tier distribution (required):**
+- Tier A (20-200 employees): 12-13 leads (50%)
+- Tier B (5-19 employees): 5 leads (20%)
+- Tier C (201-1,000 employees): 7-8 leads (30%)
+
+**Data sources:** Use AT LEAST 3 sources per segment (OSHA IMIS, state license databases, Google Maps, association directories, LinkedIn Sales Navigator, Apollo.io, job boards, segment-specific databases).
+
+**For each lead, collect all 14 fields:**
+1. Company Name
+2. Tier (A, B, or C)
+3. Contact Name
+4. Title
+5. Email (verified against live source)
+6. Phone (80%+ confidence only — blank otherwise)
+7. Company Address
+8. Website
+9. Industry Segment
+10. Total Employee Count (est.)
+11. FR-Wearing Employees (est.)
+12. Lead Score (1.0-5.0 composite)
+13. Source
+14. Personalization Note
+
+**Scoring:** Score each lead 1-5 across Compliance Urgency, Revenue Potential, Accessibility, and Personalization Potential. Composite = average of four scores (1 decimal place). Minimum 3.0 for core batch inclusion.
+
+---
+
+## STEP 3 — UPDATE THE DASHBOARD HTML
+
+After research is complete, update the interactive dashboard.
+
+**File to edit:** `01_Dashboard/axe-workwear-lead-dashboard.html`
+
+**Process:**
+1. Open the file
+2. Find the `const RUNS` JavaScript object near the top
+3. Add a new key using today's date in `YYYY-MM-DD` format, prepended as the newest entry
+4. Add this run's leads as an array of lead objects under that key
+5. Update the `<select id="dateSelect">` dropdown to include today's date as the first option
+6. Save the updated file to `01_Dashboard/axe-workwear-lead-dashboard.html`
+7. Copy the identical file to the repo root as `index.html`
+
+**Lead object format:**
+```javascript
+"YYYY-MM-DD": [
+  {
+    source:       "OSHA IMIS Database",
+    company:      "Company Name",
+    tier:         "A",
+    contact:      "Jane Smith",
+    title:        "Safety Manager",
+    email:        "jane.smith@company.com",
+    phone:        "(555) 555-5555",
+    address:      "123 Main St, Houston, TX 77001",
+    website:      "https://company.com",
+    segment:      "cat-electrical",
+    employees:    75,
+    fr_employees: 60,
+    score:        4.3,
+    notes:        "1-2 sentence personalization note specific to this lead."
+  }
+]
+```
+
+**CRITICAL RULE: Dashboard is append-only.** Prior run dates are NEVER overwritten, edited, or deleted. Only add new entries.
+
+---
+
+## STEP 4 — ARCHIVE LEAD DATA
+
+Save a JSON snapshot of this run's leads to the archive folder.
+
+**File path:** `02_Lead_Data/archive/leads-YYYY-MM-DD.json`
+
+**File format:**
+```json
+{
+  "run_date": "YYYY-MM-DD",
+  "lead_count": 25,
+  "segments_used": ["Electrical Contracting", "Oil & Gas Field Services", "Welding & Fabrication"],
+  "tier_breakdown": { "A": 13, "B": 5, "C": 7 },
+  "states_represented": ["TX", "OH", "LA", "CO", "PA", "MI"],
+  "leads": [
+    {
+      "source": "...",
+      "company": "...",
+      "tier": "A",
+      "contact": "...",
+      "title": "...",
+      "email": "...",
+      "phone": "...",
+      "address": "...",
+      "website": "...",
+      "segment": "cat-electrical",
+      "employees": 75,
+      "fr_employees": 60,
+      "score": 4.3,
+      "notes": "..."
+    }
+  ]
+}
+```
+
+---
+
+## STEP 5 — PUSH UPDATED FILES TO GITHUB
+
+Push three files to the GitHub repo after every run.
+
+**Repo:** `https://github.com/dylanfostercoxgp/Axe-Work-Wear-Dashboard`
+
+**Files to push each run:**
+- `01_Dashboard/axe-workwear-lead-dashboard.html`
+- `index.html` (repo root — GitHub Pages serves this as the live URL)
+- `02_Lead_Data/archive/leads-YYYY-MM-DD.json`
+- `CLAUDE.md` (if any updates were made this run)
+
+**Push commands:**
+```bash
+git clone https://[GITHUB_PAT]@github.com/dylanfostercoxgp/Axe-Work-Wear-Dashboard.git /tmp/axe-push-tmp
+cp /path/to/axe-workwear-lead-dashboard.html /tmp/axe-push-tmp/01_Dashboard/axe-workwear-lead-dashboard.html
+cp /path/to/axe-workwear-lead-dashboard.html /tmp/axe-push-tmp/index.html
+cp /path/to/leads-YYYY-MM-DD.json /tmp/axe-push-tmp/02_Lead_Data/archive/
+cd /tmp/axe-push-tmp
+git config user.email "dylan@coxgp.com"
+git config user.name "ideaBoss"
+git remote set-url origin https://[GITHUB_PAT]@github.com/dylanfostercoxgp/Axe-Work-Wear-Dashboard.git
+git add -A
+git commit -m "Weekly lead run — YYYY-MM-DD: 25 new leads added"
+git push origin main
+```
+
+> **NOTE:** Replace `[GITHUB_PAT]` with the actual GitHub personal access token. This token is stored securely and never committed to the repository. Request from Dylan if not available.
+
+---
+
+## STEP 6 — CREATE EMAIL OUTREACH DRAFTS
+
+For every lead with a verified email address, save a personalized draft email using the Gmail MCP connector available in Cowork.
+
+**Tool to use:** `gmail_create_draft`
+
+**Sending account:** Dylan@ideaboss.io (TEST — update to production account when confirmed)
+
+**Draft routing:**
+- To: the lead's verified email address
+- CC: none (leave empty)
+- BCC: none (leave empty)
+
+**Subject line formula:** `[Action verb] [their specific situation] — [specific compliance or cost hook]`
+
+Examples by tier:
+- Tier B: "FR gear for your welding crew in [city] — no contracts, no minimums"
+- Tier A: "FR compliance for [Company Name]'s field crews — NFPA 70E and NFPA 2112 covered"
+- Tier C: "Reducing FR apparel costs for [Company Name]'s [X] field workers — no rental contract required"
+
+**Personalization checklist (every draft must pass before saving):**
+- [ ] Subject line references the lead's specific situation — not a generic category
+- [ ] Opening sentence references something actually found about the company (their OSHA citation, job posting, recent hiring, specific project type, location, review count)
+- [ ] At least one AXE differentiator is tailored to their specific need
+- [ ] Compliance standards (NFPA 70E, NFPA 2112) cited where relevant to their industry
+- [ ] Tone matches the tier (casual for Tier B, professional for Tier A, executive/ROI for Tier C)
+- [ ] Closing hyperlinks axeworkwear.com
+- [ ] "Would a quick call this week work?" is NOT used — this phrase is permanently banned
+- [ ] CC field is empty
+
+**Email signature HTML (append to every outreach draft):**
+
+```html
+<div style="margin-top:24px;padding-top:16px;border-top:3px solid #911418;max-width:480px;font-family:Lato,Arial,sans-serif;">
+  <table cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="vertical-align:top;border-right:3px solid #911418;padding-right:14px;">
+        <div style="font-size:15px;font-weight:700;color:#000000;">Doug Cox</div>
+        <div style="font-size:11px;font-weight:600;color:#911418;text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;">General Sales Rep</div>
+      </td>
+      <td style="padding-left:14px;vertical-align:top;">
+        <table cellpadding="0" cellspacing="0" border="0" style="font-size:12px;color:#4a4a4a;line-height:1.7;">
+          <tr><td><a href="mailto:Doug@ideaboss.io" style="color:#911418;text-decoration:none;font-weight:600;">Doug@ideaboss.io</a></td></tr>
+          <tr><td>P: 704-896-2323</td></tr>
+          <tr><td style="color:#5e5e5e;font-size:11px;">16315 Northcross Drive, Huntersville, NC 28078</td></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding-top:8px;">
+        <div style="font-size:10px;color:#5e5e5e;font-style:italic;">
+          <a href="https://axeworkwear.com" style="color:#911418;text-decoration:none;font-weight:700;">axeworkwear.com</a>
+          &nbsp;&middot;&nbsp;High Performance. Flame Resistant. Apparel.
+        </div>
+        <div style="font-size:10px;color:#5e5e5e;margin-top:2px;">NFPA 70E Compliant &nbsp;&middot;&nbsp; UL Classified NFPA 2112</div>
+      </td>
+    </tr>
+  </table>
+</div>
+```
+
+> **NOTE (TEST PERIOD):** All credentials — sending account and signature details — are test values. These will be updated to production AXE Work Wear values before go-live. Update `CLAUDE.md` and this file when changes are confirmed.
+
+---
+
+## STEP 7 — SEND THE WEEKLY REPORT EMAIL
+
+After all outreach drafts are created, save one additional draft: the weekly summary report addressed to the AXE Work Wear team.
+
+**Tool to use:** `gmail_create_draft`
+
+**Routing:**
+- To: Dylan@coxgp.com
+- CC: none
+- BCC: rodrick@coxgp.com, Doug@coxgp.com
+
+**Subject line format:** `AXE Work Wear Lead Intelligence — Week of [Monday Date of Current Week]`
+
+**Report HTML structure:**
+1. Branded header — AXE red (#911418) background, white text, "AXE Work Wear Lead Intelligence | [Run Date] | Powered by ideaboss.io"
+2. 2-paragraph narrative intro — name 2 specific leads from this run, explain how/where they were found and why they're compelling
+3. Full lead table — one row per lead: Company | Tier | Industry | Why Qualified (no scores shown in report)
+4. Tier summary stats — Tier A: X leads | Tier B: X leads | Tier C: X leads
+5. Research sources footer — exactly which channels were used this run
+6. Dashboard CTA button (AXE red, white text): "View All Leads on Dashboard" linking to https://ideaboss.axeworkwear.com
+
+---
+
+## STEP 8 — VERIFY COMPLETION
+
+Run through this checklist before marking the run complete:
+
+- [ ] Exactly 25 new leads researched and scored
+- [ ] Tier distribution met: ~50% Tier A, ~20% Tier B, ~30% Tier C
+- [ ] At least 60% of leads score 3.0 or above
+- [ ] At least 3 different data sources used per segment
+- [ ] Leads span at least 6 US states
+- [ ] No segment exceeds 35% of total leads
+- [ ] No duplicates from any previous run
+- [ ] Dashboard HTML updated with new run date (prepended, newest first)
+- [ ] Working dashboard (`01_Dashboard/`) saved
+- [ ] Root `index.html` updated (identical copy of dashboard)
+- [ ] All changes committed and pushed to GitHub
+- [ ] Archive JSON saved to `02_Lead_Data/archive/leads-YYYY-MM-DD.json`
+- [ ] Outreach drafts saved for all leads with verified emails (via Gmail MCP)
+- [ ] Weekly report draft saved to Gmail Drafts folder
+- [ ] CLAUDE.md updated if any configuration changed during this run
+
+---
+
+## TROUBLESHOOTING NOTES
+
+**If Apollo.io returns no results for a NAICS code:** Try the company size filter in ranges (1-10, 11-50, 51-200) and cross-reference with LinkedIn Sales Navigator for the same segment.
+
+**If a lead's email cannot be verified:** Do not include the lead unless a phone number at 80%+ confidence is available as the primary contact method.
+
+**If the tier distribution is off after research:** Revisit the underperforming tier using a different source. Tier B shortfalls: search auto body, small HVAC, small welding on Google Maps. Tier C shortfalls: search pipeline, refinery, and mining on ISNetworld and Apollo.
+
+**If GitHub push fails:** Verify PAT has not expired. Request a new token from Dylan if needed. Do not skip the push — the live dashboard will be out of sync.
+
+**If Gmail draft creation fails:** Verify the Gmail MCP connector is authenticated. All drafts must be created before marking the run complete.
+
+---
+
+*AXE Work Wear Weekly Process Document — Version 1.0 — ideaBoss — April 2026*
+*Update version number and date on every material change to this document.*
