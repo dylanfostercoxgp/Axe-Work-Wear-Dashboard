@@ -171,16 +171,46 @@ git push origin main
 
 ## STEP 6 — CREATE EMAIL OUTREACH DRAFTS
 
-For every lead with a verified email address, save a personalized draft email using the Gmail MCP connector available in Cowork.
+For every lead with a verified email address, save a personalized draft email directly to Roundcube Drafts via Python IMAP append.
 
-**Tool to use:** `gmail_create_draft`
+**Method:** Python `imaplib` — append to `INBOX.Drafts` with `(\Draft \Seen)` flags. Drafts will appear in Roundcube at https://webmail.ideaboss.io/roundcube/ and open fully editable in the compose window.
 
-**Sending account:** Dylan@ideaboss.io (TEST — update to production account when confirmed)
+**IMAP connection settings (from CLAUDE.md):**
+- Host: `mail.ideaboss.io` | Port: `143` | Login: `Dylan@ideaboss.io`
+- Drafts folder: `INBOX.Drafts`
+- IMAP password: NOT stored here — request from Dylan at run time. Never commit.
+
+**Python template for each draft:**
+```python
+import imaplib, time
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.utils import formatdate, make_msgid
+
+def append_draft(to_addr, subject, html_body,
+                 imap_host="mail.ideaboss.io", imap_port=143,
+                 imap_user="Dylan@ideaboss.io", imap_pass="[ASK DYLAN]",
+                 drafts_folder="INBOX.Drafts",
+                 from_name="Doug Cox", from_addr="Doug@ideaboss.io"):
+    msg = MIMEMultipart("alternative")
+    msg["From"]       = f"{from_name} <{from_addr}>"
+    msg["To"]         = to_addr
+    msg["Subject"]    = subject
+    msg["Date"]       = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain="ideaboss.io")
+    msg.attach(MIMEText("This email requires an HTML-capable email client.", "plain"))
+    msg.attach(MIMEText(html_body + SIGNATURE_HTML, "html"))
+    conn = imaplib.IMAP4(imap_host, imap_port)
+    conn.login(imap_user, imap_pass)
+    conn.append(drafts_folder, r"(\Draft \Seen)",
+                imaplib.Time2Internaldate(time.time()), msg.as_bytes())
+    conn.logout()
+```
 
 **Draft routing:**
+- From: `Doug Cox <Doug@ideaboss.io>`
 - To: the lead's verified email address
-- CC: none (leave empty)
-- BCC: none (leave empty)
+- BCC: none (outreach drafts only — Doug sends individually)
 
 **Subject line formula:** `[Action verb] [their specific situation] — [specific compliance or cost hook]`
 
@@ -191,18 +221,18 @@ Examples by tier:
 
 **Personalization checklist (every draft must pass before saving):**
 - [ ] Subject line references the lead's specific situation — not a generic category
-- [ ] Opening sentence references something actually found about the company (their OSHA citation, job posting, recent hiring, specific project type, location, review count)
+- [ ] Opening sentence references something actually found about the company (OSHA citation, job posting, recent hiring, specific project type, location, corridor they operate in)
 - [ ] At least one AXE differentiator is tailored to their specific need
 - [ ] Compliance standards (NFPA 70E, NFPA 2112) cited where relevant to their industry
 - [ ] Tone matches the tier (casual for Tier B, professional for Tier A, executive/ROI for Tier C)
 - [ ] Closing hyperlinks axeworkwear.com
-- [ ] "Would a quick call this week work?" is NOT used — this phrase is permanently banned
-- [ ] CC field is empty
+- [ ] "Would a quick call this week work?" is NOT used — permanently banned
+- [ ] HTML signature appended (see below)
 
 **Email signature HTML (append to every outreach draft):**
 
 ```html
-<div style="margin-top:24px;padding-top:16px;border-top:3px solid #911418;max-width:480px;font-family:Lato,Arial,sans-serif;">
+<div style="margin-top:24px;padding-top:16px;border-top:3px solid #911418;max-width:480px;font-family:Arial,sans-serif;">
   <table cellpadding="0" cellspacing="0" border="0">
     <tr>
       <td style="vertical-align:top;border-right:3px solid #911418;padding-right:14px;">
@@ -230,20 +260,23 @@ Examples by tier:
 </div>
 ```
 
-> **NOTE (TEST PERIOD):** All credentials — sending account and signature details — are test values. These will be updated to production AXE Work Wear values before go-live. Update `CLAUDE.md` and this file when changes are confirmed.
+> **NOTE (TEST PERIOD):** Sender name and email are test values. Update `CLAUDE.md` and this file when production values are confirmed. IMAP password is never stored in any file — request from Dylan at run time.
 
 ---
 
 ## STEP 7 — SEND THE WEEKLY REPORT EMAIL
 
-After all outreach drafts are created, save one additional draft: the weekly summary report addressed to the AXE Work Wear team.
+After all outreach drafts are created, save one additional draft via Python IMAP append: the weekly summary report addressed to the AXE Work Wear team.
 
-**Tool to use:** `gmail_create_draft`
+**Method:** Same Python `imaplib` append function used for outreach drafts in Step 6. Use the same IMAP connection settings.
 
 **Routing:**
-- To: Dylan@coxgp.com
+- From: `Doug Cox <Doug@ideaboss.io>`
+- To: `Dylan@coxgp.com`
 - CC: none
-- BCC: rodrick@coxgp.com, Doug@coxgp.com
+- BCC: `rodrick@coxgp.com`, `Doug@coxgp.com`
+
+> **NOTE:** Python's `imaplib.append()` does not natively support BCC headers. To send a copy to BCC recipients, append the draft once to INBOX.Drafts addressed to Dylan@coxgp.com. Add a visible note inside the email body: "BCC: rodrick@coxgp.com, Doug@coxgp.com" so Doug knows to manually BCC them when he sends.
 
 **Subject line format:** `AXE Work Wear Lead Intelligence — Week of [Monday Date of Current Week]`
 
@@ -254,6 +287,16 @@ After all outreach drafts are created, save one additional draft: the weekly sum
 4. Tier summary stats — Tier A: X leads | Tier B: X leads | Tier C: X leads
 5. Research sources footer — exactly which channels were used this run
 6. Dashboard CTA button (AXE red, white text): "View All Leads on Dashboard" linking to https://ideaboss.axeworkwear.com
+
+**Python call for the report draft:**
+```python
+append_draft(
+    to_addr="Dylan@coxgp.com",
+    subject="AXE Work Wear Lead Intelligence — Week of [Monday Date]",
+    html_body=report_html   # full branded HTML assembled above
+    # imap credentials same as Step 6
+)
+```
 
 ---
 
@@ -273,8 +316,8 @@ Run through this checklist before marking the run complete:
 - [ ] Root `index.html` updated (identical copy of dashboard)
 - [ ] All changes committed and pushed to GitHub
 - [ ] Archive JSON saved to `02_Lead_Data/archive/leads-YYYY-MM-DD.json`
-- [ ] Outreach drafts saved for all leads with verified emails (via Gmail MCP)
-- [ ] Weekly report draft saved to Gmail Drafts folder
+- [ ] Outreach drafts saved to Roundcube INBOX.Drafts for all leads with verified emails (via Python IMAP append)
+- [ ] Weekly report draft saved to Roundcube INBOX.Drafts (To: Dylan@coxgp.com)
 - [ ] CLAUDE.md updated if any configuration changed during this run
 
 ---
@@ -289,7 +332,7 @@ Run through this checklist before marking the run complete:
 
 **If GitHub push fails:** Verify PAT has not expired. Request a new token from Dylan if needed. Do not skip the push — the live dashboard will be out of sync.
 
-**If Gmail draft creation fails:** Verify the Gmail MCP connector is authenticated. All drafts must be created before marking the run complete.
+**If IMAP draft creation fails:** First verify the IMAP password is correct — request from Dylan if uncertain. Then confirm the server is reachable: `telnet mail.ideaboss.io 143` should connect. Use port 143 (plaintext) only — port 993 has an SSL cert hostname mismatch on this shared hosting environment and will fail. If the `INBOX.Drafts` folder path returns an error, run `conn.list()` after login to print the actual folder list and identify the correct drafts folder name. All drafts must be created before marking the run complete.
 
 ---
 

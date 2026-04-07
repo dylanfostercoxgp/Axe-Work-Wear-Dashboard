@@ -58,9 +58,13 @@
 
 | Setting | Value (Test — Update Before Go-Live) |
 |---|---|
-| Mail Platform | Webmail / Roundcube (IMAP) — use Gmail MCP connector in Cowork |
-| Sending Account | Dylan@ideaboss.io |
-| Draft Method | Gmail MCP `gmail_create_draft` tool |
+| Mail Platform | Webmail / Roundcube — IMAP direct append via Python imaplib |
+| IMAP Host | mail.ideaboss.io |
+| IMAP Port | 143 (port 993 has SSL cert hostname mismatch — use 143) |
+| IMAP Login | Dylan@ideaboss.io |
+| Drafts Folder | INBOX.Drafts |
+| Draft Method | Python `imaplib.IMAP4.append()` with `(\Draft \Seen)` flags |
+| Webmail URL | https://webmail.ideaboss.io/roundcube/ |
 | Sender Name | Doug Cox |
 | Sender Title | General Sales Rep |
 | Sender Email | Doug@ideaboss.io |
@@ -70,6 +74,7 @@
 | Report BCC: | rodrick@coxgp.com, Doug@coxgp.com |
 
 > **NOTE:** All email values above are TEST values. Dylan@coxgp.com has confirmed these will be updated to production values before go-live. Update this file and the agent prompt when those values change.
+> **CREDENTIAL NOTE:** IMAP password is NOT stored in this file. Retrieve from secure session context or request from Dylan at the start of each run. Never commit credentials to GitHub.
 
 ---
 
