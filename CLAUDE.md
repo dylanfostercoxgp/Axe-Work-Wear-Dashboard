@@ -1,7 +1,7 @@
 # AXE Work Wear — ideaBoss Lead Intelligence System
 ## CLAUDE Configuration File
-**Managed by:** ideaBoss | **Client:** AXE Work Wear | **Version:** 1.0 | **April 2026**
-**Last Updated:** 2026-04-07
+**Managed by:** ideaBoss | **Client:** AXE Work Wear | **Version:** 1.1 | **April 2026**
+**Last Updated:** 2026-04-08
 
 > This file is the live configuration reference for the AXE Work Wear Lead Intelligence System. Update this file every time a setting, credential, process, or configuration changes. Claude reads this file at the start of every session to orient itself.
 
@@ -26,7 +26,7 @@
 | File | Path |
 |---|---|
 | This config file | `CLAUDE.md` (repo root) |
-| Agent prompt (brain) | `03_Documentation/axe-workwear-lead-gen-prompt.md` |
+| Agent prompt (brain) | `03_Documentation/AXE_Lead_Prospecting_Prompt_v2.1.docx` |
 | Weekly process doc | `WEEKLY-PROCESS.md` |
 | Dashboard (working copy) | `01_Dashboard/axe-workwear-lead-dashboard.html` |
 | Dashboard (GitHub Pages root) | `index.html` |
@@ -117,6 +117,10 @@
 | Minimum Core Score | 3 (at least 60% of leads must score 3 or higher) |
 | Geography | United States — all regions |
 | Priority States | TX, OK, LA, CA, OH, PA, ND, NM, CO, WY, WV, MT, MI, IN, AL, MS, KS |
+| Enrichment Status | "Verified" (contact confirmed via any source) or "Contact Pending" (full waterfall returned nothing — company kept, contact TBD via phone/LinkedIn) |
+| Max Contact Pending per batch | 3 — remaining leads must have verified email or 80%+ confidence phone |
+| Contact Enrichment Waterfall | Apollo.io → Company website → Hunter.io/Snov.io → State license DB → Google Business → Industry association directory → Job postings → Secretary of State filings → ZoomInfo/Lusha/RocketReach |
+| Prompt Version | v2.1 (Waterfall Enrichment Update, April 2026) |
 
 ---
 

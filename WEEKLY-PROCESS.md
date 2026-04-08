@@ -29,23 +29,23 @@ Read the following two files in full before any research begins:
 
 ## STEP 2 — RESEARCH NEW LEADS
 
-Research and identify exactly 25 new leads. Follow the full process defined in the agent spec:
+Research and identify 30-35 new leads (target 32; never fewer than 30, never more than 35). Follow the full process defined in the agent spec (`03_Documentation/AXE_Lead_Prospecting_Prompt_v2.1.docx`):
 
 **Segment selection:** Choose 3-5 industry segments from the 21-segment list. Check prior run dates in the dashboard to avoid repeating the same segments used in the last 2-3 runs.
 
 **Tier distribution (required):**
-- Tier A (20-200 employees): 12-13 leads (50%)
-- Tier B (5-19 employees): 5 leads (20%)
-- Tier C (201-1,000 employees): 7-8 leads (30%)
+- Tier A (20-200 employees): 15-18 leads (50%)
+- Tier B (5-19 employees): 6-7 leads (20%)
+- Tier C (201-1,000 employees): 9-11 leads (30%)
 
 **Data sources:** Use AT LEAST 3 sources per segment (OSHA IMIS, state license databases, Google Maps, association directories, LinkedIn Sales Navigator, Apollo.io, job boards, segment-specific databases).
 
-**For each lead, collect all 14 fields:**
+**For each lead, collect all 15 fields:**
 1. Company Name
 2. Tier (A, B, or C)
 3. Contact Name
 4. Title
-5. Email (verified against live source)
+5. Email (verified against live source — see waterfall below)
 6. Phone (80%+ confidence only — blank otherwise)
 7. Company Address
 8. Website
@@ -55,12 +55,35 @@ Research and identify exactly 25 new leads. Follow the full process defined in t
 12. Lead Score (1.0-5.0 composite)
 13. Source
 14. Personalization Note
+15. Enrichment Status ("Verified" or "Contact Pending")
 
 **Scoring:** Score each lead 1-5 across Compliance Urgency, Revenue Potential, Accessibility, and Personalization Potential. Composite = average of four scores (1 decimal place). Minimum 3.0 for core batch inclusion.
 
 ---
 
-## STEP 3 — UPDATE THE DASHBOARD HTML
+## STEP 3 — CONTACT ENRICHMENT WATERFALL
+
+For every lead identified in Step 2, attempt to find a verified email address using the full 9-source waterfall in this order. Stop and mark the lead "Verified" as soon as a confirmed email is found. Only flag a lead as "Contact Pending" after all 9 sources have been exhausted.
+
+**Waterfall sequence:**
+1. **Apollo.io** — `apollo_people_match` or `apollo_mixed_people_api_search` using full name + company domain
+2. **Company website** — check /team, /about, /staff, /contact pages; parse mailto: links or visible email addresses
+3. **Hunter.io / Snov.io** — domain-based email finder; use domain search to surface format + individual verification
+4. **State license databases** — electrician, contractor, or industry-specific licensing boards often list primary contact emails (varies by state)
+5. **Google Business** — Google Maps listing for the company; contact tab may surface a direct email
+6. **Industry association directories** — NECA, SMACNA, ABC, AWS, AWWA, API, NACD, and other segment-relevant associations publish member directories with contact info
+7. **Job postings** — recent job listings on Indeed, LinkedIn, or ZipRecruiter often include HR or manager contact emails in the apply instructions or company profile
+8. **Secretary of State filings** — registered agent or officer contact info from the state's SOS business search portal
+9. **ZoomInfo / Lusha / RocketReach** — paid enrichment tools as final fallback
+
+**Enrichment Status rules:**
+- **"Verified"** — email confirmed via any of the 9 sources above; vet against a live source before marking Verified
+- **"Contact Pending"** — full waterfall returned nothing; company is kept, but email outreach is not possible until a contact is sourced manually (via phone or LinkedIn)
+- **Max 3 "Contact Pending" leads per batch** — if the waterfall fails on more than 3 leads in a run, replace those leads with verified alternatives or drop to phone outreach only; do not exceed the cap
+
+---
+
+## STEP 4 — UPDATE THE DASHBOARD HTML
 
 After research is complete, update the interactive dashboard.
 
@@ -79,29 +102,36 @@ After research is complete, update the interactive dashboard.
 ```javascript
 "YYYY-MM-DD": [
   {
-    source:       "OSHA IMIS Database",
-    company:      "Company Name",
-    tier:         "A",
-    contact:      "Jane Smith",
-    title:        "Safety Manager",
-    email:        "jane.smith@company.com",
-    phone:        "(555) 555-5555",
-    address:      "123 Main St, Houston, TX 77001",
-    website:      "https://company.com",
-    segment:      "cat-electrical",
-    employees:    75,
-    fr_employees: 60,
-    score:        4.3,
-    notes:        "1-2 sentence personalization note specific to this lead."
+    source:             "OSHA IMIS Database",
+    company:            "Company Name",
+    tier:               "A",
+    contact:            "Jane Smith",
+    title:              "Safety Manager",
+    email:              "jane.smith@company.com",
+    phone:              "(555) 555-5555",
+    address:            "123 Main St, Houston, TX 77001",
+    website:            "https://company.com",
+    segment:            "cat-electrical",
+    employees:          75,
+    fr_employees:       60,
+    score:              4.3,
+    enrichment_status:  "Verified",     // "Verified" or "Contact Pending"
+    notes:              "1-2 sentence personalization note specific to this lead.",
+    draft_subject:      "Subject line here",  // empty string "" if no email
+    draft_text:         "Full plain-text email body here."  // empty string "" if no email
   }
 ]
 ```
+
+**`enrichment_status` values:**
+- `"Verified"` — confirmed email found via waterfall (Step 3)
+- `"Contact Pending"` — full waterfall exhausted; no email found; phone outreach only
 
 **CRITICAL RULE: Dashboard is append-only.** Prior run dates are NEVER overwritten, edited, or deleted. Only add new entries.
 
 ---
 
-## STEP 4 — ARCHIVE LEAD DATA
+## STEP 5 — ARCHIVE LEAD DATA
 
 Save a JSON snapshot of this run's leads to the archive folder.
 
@@ -138,7 +168,7 @@ Save a JSON snapshot of this run's leads to the archive folder.
 
 ---
 
-## STEP 5 — PUSH UPDATED FILES TO GITHUB
+## STEP 6 — PUSH UPDATED FILES TO GITHUB
 
 Push three files to the GitHub repo after every run.
 
@@ -169,7 +199,7 @@ git push origin main
 
 ---
 
-## STEP 6 — CREATE EMAIL OUTREACH DRAFTS
+## STEP 7 — CREATE EMAIL OUTREACH DRAFTS
 
 For every lead with a verified email address, save a personalized draft email directly to Roundcube Drafts via Python IMAP append.
 
@@ -264,7 +294,7 @@ Examples by tier:
 
 ---
 
-## STEP 7 — SEND THE WEEKLY REPORT EMAIL
+## STEP 8 — SEND THE WEEKLY REPORT EMAIL
 
 After all outreach drafts are created, save one additional draft via Python IMAP append: the weekly summary report addressed to the AXE Work Wear team.
 
@@ -273,10 +303,6 @@ After all outreach drafts are created, save one additional draft via Python IMAP
 **Routing:**
 - From: `Doug Cox <Doug@ideaboss.io>`
 - To: `Dylan@coxgp.com`
-- CC: none
-- BCC: `rodrick@coxgp.com`, `Doug@coxgp.com`
-
-> **NOTE:** Python's `imaplib.append()` does not natively support BCC headers. To send a copy to BCC recipients, append the draft once to INBOX.Drafts addressed to Dylan@coxgp.com. Add a visible note inside the email body: "BCC: rodrick@coxgp.com, Doug@coxgp.com" so Doug knows to manually BCC them when he sends.
 
 **Subject line format:** `AXE Work Wear Lead Intelligence — Week of [Monday Date of Current Week]`
 
@@ -287,6 +313,7 @@ After all outreach drafts are created, save one additional draft via Python IMAP
 4. Tier summary stats — Tier A: X leads | Tier B: X leads | Tier C: X leads
 5. Research sources footer — exactly which channels were used this run
 6. Dashboard CTA button (AXE red, white text): "View All Leads on Dashboard" linking to https://ideaboss.axeworkwear.com
+7. Below the button — dashboard password in small text: `Dashboard password: Axeworkwearleads`
 
 **Python call for the report draft:**
 ```python
@@ -300,17 +327,20 @@ append_draft(
 
 ---
 
-## STEP 8 — VERIFY COMPLETION
+## STEP 9 — VERIFY COMPLETION
 
 Run through this checklist before marking the run complete:
 
-- [ ] Exactly 25 new leads researched and scored
+- [ ] 30-35 new leads researched and scored (target 32)
 - [ ] Tier distribution met: ~50% Tier A, ~20% Tier B, ~30% Tier C
 - [ ] At least 60% of leads score 3.0 or above
 - [ ] At least 3 different data sources used per segment
 - [ ] Leads span at least 6 US states
 - [ ] No segment exceeds 35% of total leads
 - [ ] No duplicates from any previous run
+- [ ] Full 9-source waterfall attempted for every lead with no Apollo email result
+- [ ] No more than 3 leads marked "Contact Pending" in this batch
+- [ ] All lead objects include `enrichment_status` field ("Verified" or "Contact Pending")
 - [ ] Dashboard HTML updated with new run date (prepended, newest first)
 - [ ] Working dashboard (`01_Dashboard/`) saved
 - [ ] Root `index.html` updated (identical copy of dashboard)
@@ -326,7 +356,7 @@ Run through this checklist before marking the run complete:
 
 **If Apollo.io returns no results for a NAICS code:** Try the company size filter in ranges (1-10, 11-50, 51-200) and cross-reference with LinkedIn Sales Navigator for the same segment.
 
-**If a lead's email cannot be verified:** Do not include the lead unless a phone number at 80%+ confidence is available as the primary contact method.
+**If a lead's email cannot be verified after the full 9-source waterfall:** Mark the lead "Contact Pending" and include it only if a phone number at 80%+ confidence is available. Do not include more than 3 Contact Pending leads per batch. If you hit the cap, replace the lead with one that has a verified email.
 
 **If the tier distribution is off after research:** Revisit the underperforming tier using a different source. Tier B shortfalls: search auto body, small HVAC, small welding on Google Maps. Tier C shortfalls: search pipeline, refinery, and mining on ISNetworld and Apollo.
 
@@ -336,5 +366,6 @@ Run through this checklist before marking the run complete:
 
 ---
 
-*AXE Work Wear Weekly Process Document — Version 1.0 — ideaBoss — April 2026*
+*AXE Work Wear Weekly Process Document — Version 2.0 — ideaBoss — April 2026*
+*Updated 2026-04-08: Added Step 3 (9-source contact enrichment waterfall), added Enrichment Status field, renumbered Steps 4-9, updated lead count to 30-35, updated tier targets.*
 *Update version number and date on every material change to this document.*
