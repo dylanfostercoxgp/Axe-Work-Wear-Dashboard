@@ -22,8 +22,6 @@
   background: radial-gradient(ellipse at 60% 30%, #3a0a0c 0%, #1a0204 45%, #0a0101 100%);
   font-family: 'Lato', Arial, sans-serif;
 }
-
-/* Subtle dot-grid texture overlay */
 #lockScreen::before {
   content: "";
   position: absolute;
@@ -32,7 +30,6 @@
   background-size: 28px 28px;
   pointer-events: none;
 }
-
 .lock-card {
   position: relative;
   background: rgba(20, 4, 4, 0.82);
@@ -45,143 +42,58 @@
   box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(145,20,24,0.15);
   backdrop-filter: blur(8px);
 }
-
 .lock-icon-wrap {
-  width: 72px;
-  height: 72px;
+  width: 72px; height: 72px;
   margin: 0 auto 24px;
   background: rgba(145,20,24,0.18);
   border: 2px solid rgba(145,20,24,0.5);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
 }
-.lock-icon-wrap svg {
-  width: 34px;
-  height: 34px;
-  fill: #911418;
-}
-
+.lock-icon-wrap svg { width: 34px; height: 34px; fill: #911418; }
 .lock-brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 6px;
 }
 .lock-logo {
-  height: 28px;
-  width: auto;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
+  height: 28px; width: auto; object-fit: contain;
+  filter: brightness(0) invert(1); opacity: 0.9;
 }
-.lock-sep {
-  width: 1px;
-  height: 28px;
-  background: rgba(145,20,24,0.6);
-  flex-shrink: 0;
-}
-
-.lock-title {
-  font-size: 22px;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.lock-subtitle {
-  font-size: 11px;
-  font-weight: 700;
-  color: #911418;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.lock-tagline {
-  font-size: 11px;
-  color: rgba(255,255,255,0.35);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 36px;
-}
-
-.lock-input-wrap {
-  position: relative;
-  margin-bottom: 14px;
-}
+.lock-sep { width: 1px; height: 28px; background: rgba(145,20,24,0.6); flex-shrink: 0; }
+.lock-title { font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.lock-subtitle { font-size: 11px; font-weight: 700; color: #911418; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+.lock-tagline { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 36px; }
+.lock-input-wrap { position: relative; margin-bottom: 14px; }
 .lock-input-wrap input {
-  width: 100%;
-  padding: 14px 52px 14px 18px;
+  width: 100%; padding: 14px 52px 14px 18px;
   background: rgba(255,255,255,0.06);
   border: 1.5px solid rgba(145,20,24,0.4);
-  border-radius: 6px;
-  color: #ffffff;
+  border-radius: 6px; color: #ffffff;
   font-family: 'Lato', Arial, sans-serif;
-  font-size: 15px;
-  letter-spacing: 1px;
-  outline: none;
+  font-size: 15px; letter-spacing: 1px; outline: none;
   transition: border-color 0.2s;
 }
 .lock-input-wrap input::placeholder { color: rgba(255,255,255,0.25); letter-spacing: 0.5px; }
 .lock-input-wrap input:focus { border-color: #911418; }
-
 .lock-show-btn {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: rgba(255,255,255,0.4);
-  font-family: 'Lato', Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 4px;
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: rgba(255,255,255,0.4);
+  font-family: 'Lato', Arial, sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer; padding: 4px;
   transition: color 0.15s;
 }
 .lock-show-btn:hover { color: #911418; }
-
 .lock-btn {
-  width: 100%;
-  padding: 15px;
-  background: #911418;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-family: 'Lato', Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-  margin-bottom: 14px;
+  width: 100%; padding: 15px;
+  background: #911418; color: #ffffff; border: none; border-radius: 6px;
+  font-family: 'Lato', Arial, sans-serif; font-size: 13px; font-weight: 900;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  transition: background 0.15s, transform 0.1s; margin-bottom: 14px;
 }
 .lock-btn:hover { background: #b01a1e; }
 .lock-btn:active { transform: scale(0.99); }
-
-.lock-error {
-  font-size: 12px;
-  color: #e05555;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  min-height: 18px;
-  margin-bottom: 6px;
-}
-
-.lock-footer {
-  margin-top: 28px;
-  font-size: 10px;
-  color: rgba(255,255,255,0.18);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+.lock-error { font-size: 12px; color: #e05555; font-weight: 700; letter-spacing: 0.5px; min-height: 18px; margin-bottom: 6px; }
+.lock-footer { margin-top: 28px; font-size: 10px; color: rgba(255,255,255,0.18); letter-spacing: 1px; text-transform: uppercase; }
 .lock-footer a { color: rgba(145,20,24,0.5); text-decoration: none; }
 
 
@@ -210,7 +122,6 @@
   --no-results-icon:#e2e2e2;
   --stat-c-num:     #000000;
 }
-
 [data-theme="dark"] {
   --bg-page:        #111111;
   --bg-card:        #1e1e1e;
@@ -247,6 +158,7 @@ body {
   transition: background 0.25s, color 0.25s;
 }
 
+
 /* ============================================================
    MAIN HEADER
    ============================================================ */
@@ -259,105 +171,28 @@ body {
   min-height: 70px;
   border-bottom: 3px solid #911418;
 }
-
-/* Logo group */
-.header-logos {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 70px;
-}
-.header-logo {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-  filter: brightness(0) invert(1);
-}
-.header-logo-axe {
-  height: 40px;
-}
-.header-logo-sep {
-  width: 1.5px;
-  height: 36px;
-  background: rgba(145,20,24,0.7);
-  flex-shrink: 0;
-}
-
-/* Right side of header */
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.header-titles {
-  text-align: right;
-}
-.header-titles .dashboard-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  line-height: 1.2;
-}
-.header-titles .dashboard-sub {
-  font-size: 10px;
-  color: rgba(255,255,255,0.45);
-  letter-spacing: 1px;
-  margin-top: 2px;
-}
-.header-titles .dashboard-sub a {
-  color: #c37602;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-/* Dark/Light toggle */
+.header-logos { display: flex; align-items: center; gap: 16px; height: 70px; }
+.header-logo { height: 36px; width: auto; object-fit: contain; display: block; filter: brightness(0) invert(1); }
+.header-logo-axe { height: 40px; }
+.header-logo-sep { width: 1.5px; height: 36px; background: rgba(145,20,24,0.7); flex-shrink: 0; }
+.header-right { display: flex; align-items: center; gap: 20px; }
+.header-titles { text-align: right; }
+.header-titles .dashboard-title { font-size: 13px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 1.5px; line-height: 1.2; }
+.header-titles .dashboard-sub { font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 1px; margin-top: 2px; }
+.header-titles .dashboard-sub a { color: #c37602; text-decoration: none; font-weight: 700; }
 .mode-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: flex; align-items: center; gap: 8px;
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 20px;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition: background 0.15s;
-  user-select: none;
-  white-space: nowrap;
+  border-radius: 20px; padding: 5px 12px;
+  cursor: pointer; transition: background 0.15s;
+  user-select: none; white-space: nowrap;
 }
 .mode-toggle:hover { background: rgba(255,255,255,0.14); }
 .mode-toggle .mode-icon { font-size: 14px; line-height: 1; }
-.mode-toggle .mode-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.7);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* Toggle pill */
-.toggle-pill {
-  width: 32px;
-  height: 16px;
-  background: rgba(255,255,255,0.15);
-  border-radius: 8px;
-  position: relative;
-  transition: background 0.2s;
-  flex-shrink: 0;
-}
-.toggle-pill::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  background: #ffffff;
-  border-radius: 50%;
-  transition: transform 0.2s, background 0.2s;
-}
+.mode-toggle .mode-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; }
+.toggle-pill { width: 32px; height: 16px; background: rgba(255,255,255,0.15); border-radius: 8px; position: relative; transition: background 0.2s; flex-shrink: 0; }
+.toggle-pill::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #ffffff; border-radius: 50%; transition: transform 0.2s, background 0.2s; }
 [data-theme="dark"] .toggle-pill { background: #911418; }
 [data-theme="dark"] .toggle-pill::after { transform: translateX(16px); }
 
@@ -365,11 +200,7 @@ body {
 /* ============================================================
    CONTENT WRAPPER
    ============================================================ */
-.container {
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 28px 24px;
-}
+.container { max-width: 1480px; margin: 0 auto; padding: 28px 24px; }
 
 
 /* ============================================================
@@ -380,27 +211,13 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 18px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-end;
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;
   margin-bottom: 24px;
   box-shadow: 0 1px 3px var(--shadow);
   transition: background 0.25s, border-color 0.25s;
 }
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 180px;
-}
-.control-group label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
+.control-group { display: flex; flex-direction: column; gap: 5px; min-width: 180px; }
+.control-group label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
 .control-group select,
 .control-group input {
   padding: 8px 12px;
@@ -421,36 +238,15 @@ body {
 /* ============================================================
    STATS ROW
    ============================================================ */
-.stats-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 24px;
-}
+.stats-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
 .stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 14px 20px;
-  flex: 1;
-  min-width: 140px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+  padding: 14px 20px; flex: 1; min-width: 140px;
   box-shadow: 0 1px 3px var(--shadow);
   transition: background 0.25s, border-color 0.25s;
 }
-.stat-card .stat-number {
-  font-size: 28px;
-  font-weight: 900;
-  color: #911418;
-  line-height: 1;
-}
-.stat-card .stat-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin-top: 4px;
-}
+.stat-card .stat-number { font-size: 28px; font-weight: 900; color: #911418; line-height: 1; }
+.stat-card .stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
 .stat-card.tier-a .stat-number { color: #911418; }
 .stat-card.tier-b .stat-number { color: #c37602; }
 .stat-card.tier-c .stat-number { color: var(--stat-c-num); }
@@ -461,77 +257,36 @@ body {
    LEAD TABLE
    ============================================================ */
 .table-wrapper {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow-x: auto;
-  box-shadow: 0 1px 3px var(--shadow);
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+  overflow-x: auto; box-shadow: 0 1px 3px var(--shadow);
   transition: background 0.25s, border-color 0.25s;
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead tr { background: var(--bg-table-head); }
 thead th {
-  padding: 12px 14px;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 700;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
+  padding: 12px 14px; text-align: left;
+  font-size: 11px; font-weight: 700; color: #ffffff;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  white-space: nowrap; cursor: pointer; user-select: none;
   transition: background 0.15s;
 }
-thead th:hover { background: #222; }
+thead th.no-sort { cursor: default; }
+thead th:not(.no-sort):hover { background: #222; }
 thead th.sorted-asc::after  { content: " ▲"; color: #c37602; }
 thead th.sorted-desc::after { content: " ▼"; color: #c37602; }
-
-tbody tr {
-  border-bottom: 1px solid var(--border);
-  transition: background 0.1s;
-}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
 tbody tr:hover { background: var(--bg-row-hover); }
 tbody tr:last-child { border-bottom: none; }
-
-td {
-  padding: 11px 14px;
-  vertical-align: top;
-  color: var(--text-body);
-  line-height: 1.4;
-}
+td { padding: 11px 14px; vertical-align: top; color: var(--text-body); line-height: 1.4; }
 
 /* Tier badges */
-.tier-badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  white-space: nowrap;
-}
+.tier-badge { display: inline-block; padding: 3px 10px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
 .tier-badge.tier-a { background: #911418; color: #fff; }
 .tier-badge.tier-b { background: #c37602; color: #fff; }
 .tier-badge.tier-c { background: #000000; color: #fff; }
 
 /* Score circles */
-.score-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 900;
-  color: #fff;
-}
+.score-badge { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; font-size: 13px; font-weight: 900; color: #fff; }
 .score-5 { background: #911418; }
 .score-4 { background: #b01a1e; }
 .score-3 { background: #5e5e5e; }
@@ -553,27 +308,21 @@ td {
 .contact-phone { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
 
 /* Segment tag */
-.segment-tag {
-  display: inline-block;
-  background: var(--seg-bg);
-  color: var(--seg-text);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
+.segment-tag { display: inline-block; background: var(--seg-bg); color: var(--seg-text); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
 
 /* Employee cell */
 .emp-total { font-weight: 700; color: var(--text-primary); }
 .emp-fr    { font-size: 11px; color: var(--text-muted); }
 
-/* Notes & source */
-.notes-text  { font-size: 12px; color: var(--text-body); line-height: 1.5; max-width: 280px; }
-.source-text { font-size: 11px; color: var(--text-muted); }
-.address-text{ font-size: 12px; color: var(--text-body); }
+/* Notes cell — truncated to 3 lines in table */
+.notes-truncated {
+  font-size: 12px; color: var(--text-body); line-height: 1.5;
+  max-width: 240px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 /* No results */
 .no-results { text-align: center; padding: 60px 20px; color: var(--text-muted); }
@@ -581,21 +330,115 @@ td {
 .no-results h3 { font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
 .no-results p  { font-size: 14px; }
 
+/* More button */
+.more-btn {
+  display: inline-block;
+  background: none;
+  border: 1px solid #911418;
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #911418;
+  cursor: pointer;
+  font-family: 'Lato', Arial, sans-serif;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.more-btn:hover { background: #911418; color: #fff; }
+
+
+/* ============================================================
+   LEAD DETAIL MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 5000;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 40px 16px 60px;
+  overflow-y: auto;
+}
+.modal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%; max-width: 720px;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+  overflow: hidden;
+  margin: auto;
+}
+.modal-header {
+  background: #000;
+  border-left: 5px solid #911418;
+  padding: 20px 52px 20px 24px;
+}
+.modal-company { font-size: 18px; font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 8px; }
+.modal-header-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.modal-close {
+  position: absolute; top: 14px; right: 18px;
+  background: none; border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 24px; font-weight: 400; line-height: 1;
+  cursor: pointer; padding: 2px 6px; border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  font-family: 'Lato', Arial, sans-serif;
+}
+.modal-close:hover { color: #fff; background: rgba(255,255,255,0.12); }
+.modal-body { padding: 24px; }
+.modal-section { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.modal-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.modal-section-label {
+  font-size: 10px; font-weight: 700; color: #911418;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+}
+.modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.modal-field-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+.modal-field-value { font-size: 13px; color: var(--text-body); line-height: 1.5; }
+.modal-field-value a { color: #911418; text-decoration: none; }
+.modal-field-value a:hover { text-decoration: underline; }
+.modal-notes-text { font-size: 13px; color: var(--text-body); line-height: 1.75; }
+.modal-email-box {
+  background: var(--bg-row-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.modal-email-header {
+  background: var(--bg-table-head);
+  padding: 10px 16px;
+}
+.modal-email-field { font-size: 11px; color: rgba(255,255,255,0.6); margin-bottom: 2px; }
+.modal-email-field strong { color: #fff; }
+.modal-email-field:last-child { margin-bottom: 0; }
+.modal-email-body {
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  font-family: Arial, sans-serif;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.modal-email-none {
+  padding: 20px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.modal-email-none strong { color: var(--text-primary); display: block; margin-bottom: 4px; }
+
 
 /* ============================================================
    FOOTER
    ============================================================ */
 .dashboard-footer {
-  margin-top: 32px;
-  padding: 20px 0;
+  margin-top: 32px; padding: 20px 0;
   border-top: 2px solid var(--footer-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--text-muted);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 12px; color: var(--text-muted);
 }
 .footer-brand { font-weight: 700; color: var(--text-primary); }
 .footer-brand span { color: #911418; }
@@ -611,6 +454,8 @@ td {
   .header-right { gap: 12px; }
   .controls-bar { flex-direction: column; }
   .control-group { min-width: 100%; }
+  .modal-grid-2 { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 16px; }
 }
 
 </style>
@@ -622,15 +467,11 @@ td {
      ============================================================ -->
 <div id="lockScreen">
   <div class="lock-card">
-
-    <!-- Lock icon -->
     <div class="lock-icon-wrap">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/>
       </svg>
     </div>
-
-    <!-- Logos -->
     <div class="lock-brand-row">
       <img src="https://ideaboss.io/wp-content/uploads/2025/06/ideaboss-scaled.png"
            alt="ideaBoss" class="lock-logo" onerror="this.style.display='none'">
@@ -638,31 +479,20 @@ td {
       <img src="https://axeworkwear.com/wp-content/uploads/2026/02/wohali-FR-logo.png"
            alt="AXE Work Wear" class="lock-logo" onerror="this.style.display='none'">
     </div>
-
-    <!-- Title -->
     <div class="lock-title">Lead Intelligence</div>
     <div class="lock-subtitle">AXE Work Wear</div>
     <div class="lock-tagline">Authorized Access Only</div>
-
-    <!-- Password input -->
     <div class="lock-input-wrap">
       <input type="password" id="lockPassword" placeholder="Enter password"
              onkeydown="if(event.key==='Enter') attemptUnlock()">
       <button class="lock-show-btn" onclick="toggleShowPassword()" id="showBtn">Show</button>
     </div>
-
-    <!-- Error message -->
     <div class="lock-error" id="lockError">&nbsp;</div>
-
-    <!-- Unlock button -->
     <button class="lock-btn" onclick="attemptUnlock()">Unlock Dashboard</button>
-
-    <!-- Footer -->
     <div class="lock-footer">
       Powered by <a href="https://ideaboss.io" target="_blank">ideaboss.io</a>
       &nbsp;&middot;&nbsp; AXE Work Wear FR &nbsp;&middot;&nbsp; Confidential
     </div>
-
   </div>
 </div>
 
@@ -671,8 +501,6 @@ td {
      MAIN HEADER
      ============================================================ -->
 <header class="main-header">
-
-  <!-- Left: logos -->
   <div class="header-logos">
     <img src="https://ideaboss.io/wp-content/uploads/2025/06/ideaboss-scaled.png"
          alt="ideaBoss" class="header-logo"
@@ -682,14 +510,10 @@ td {
          alt="AXE Work Wear" class="header-logo header-logo-axe"
          onerror="this.outerHTML='<span style=\'color:#ffffff;font-weight:900;font-size:18px;letter-spacing:1px;\'>AXE</span>'">
   </div>
-
-  <!-- Right: title + toggle -->
   <div class="header-right">
     <div class="header-titles">
       <div class="dashboard-title">Lead Intelligence Dashboard</div>
-      <div class="dashboard-sub">
-        Powered by <a href="https://ideaboss.io" target="_blank">ideaboss.io</a>
-      </div>
+      <div class="dashboard-sub">Powered by <a href="https://ideaboss.io" target="_blank">ideaboss.io</a></div>
     </div>
     <div class="mode-toggle" onclick="toggleDarkMode()" title="Toggle light/dark mode">
       <span class="mode-icon" id="modeIcon">&#9728;</span>
@@ -697,7 +521,6 @@ td {
       <span class="mode-label" id="modeLabel">Light</span>
     </div>
   </div>
-
 </header>
 
 
@@ -797,11 +620,11 @@ td {
           <th onclick="sortTable('tier')"      id="th-tier">Tier</th>
           <th onclick="sortTable('company')"   id="th-company">Company</th>
           <th onclick="sortTable('contact')"   id="th-contact">Contact</th>
-          <th>Address</th>
+          <th class="no-sort">Address</th>
           <th onclick="sortTable('segment')"   id="th-segment">Segment</th>
           <th onclick="sortTable('employees')" id="th-employees">Employees</th>
-          <th>Source</th>
-          <th>Personalization Note</th>
+          <th class="no-sort">Notes</th>
+          <th class="no-sort" style="width:58px;"></th>
         </tr>
       </thead>
       <tbody id="leadsBody">
@@ -837,6 +660,17 @@ td {
 
 
 <!-- ============================================================
+     LEAD DETAIL MODAL
+     ============================================================ -->
+<div id="leadModal" class="modal-overlay" style="display:none;" onclick="handleModalBackdropClick(event)">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" onclick="closeLeadModal()" title="Close">&#215;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
      JAVASCRIPT
      ============================================================ -->
 <script>
@@ -856,10 +690,9 @@ function attemptUnlock() {
     errorEl.textContent = "Incorrect password. Access denied.";
     document.getElementById("lockPassword").value = "";
     document.getElementById("lockPassword").focus();
-    // Shake animation
     const card = document.querySelector(".lock-card");
     card.style.animation = "none";
-    card.offsetHeight; // reflow
+    card.offsetHeight;
     card.style.animation = "shake 0.35s ease";
   }
 }
@@ -867,16 +700,10 @@ function attemptUnlock() {
 function toggleShowPassword() {
   const input = document.getElementById("lockPassword");
   const btn   = document.getElementById("showBtn");
-  if (input.type === "password") {
-    input.type = "text";
-    btn.textContent = "Hide";
-  } else {
-    input.type = "password";
-    btn.textContent = "Show";
-  }
+  if (input.type === "password") { input.type = "text";     btn.textContent = "Hide"; }
+  else                           { input.type = "password"; btn.textContent = "Show"; }
 }
 
-// Add shake keyframe dynamically
 const shakeStyle = document.createElement("style");
 shakeStyle.textContent = "@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }";
 document.head.appendChild(shakeStyle);
@@ -894,8 +721,6 @@ function toggleDarkMode() {
   document.getElementById("modeLabel").textContent = isDark ? "Light" : "Dark";
   try { localStorage.setItem("axe-dash-theme", newTheme); } catch(e) {}
 }
-
-// Restore saved theme on load
 (function() {
   try {
     const saved = localStorage.getItem("axe-dash-theme");
@@ -917,168 +742,189 @@ function toggleDarkMode() {
 // Format: "YYYY-MM-DD": [ { lead objects }, ... ]
 // Rules: APPEND ONLY. Never overwrite or delete prior dates.
 // Add new dates prepended (newest first).
+// draft_subject / draft_text: populated for leads with verified emails.
 // ============================================================
 const RUNS = {
   "2026-04-07": [
     {
-      source:       "Apollo.io",
-      company:      "Elite Power Electrical Contractor",
-      tier:         "A",
-      contact:      "Mark Bowers",
-      title:        "Operations Manager",
-      email:        "",
-      phone:        "(281) 940-8984",
-      address:      "19631 Becker Rd, Hockley, TX 77447",
-      website:      "https://elitepowerec.com",
-      segment:      "cat-electrical",
-      employees:    24,
-      fr_employees: 20,
-      score:        3.0,
-      notes:        "Elite Power doubled its headcount over the past 24 months — growing that fast means new electricians in the field who need compliant arc-rated gear on day one. AXE's no-minimum model means they order exactly what they need for each hire."
+      source:        "Apollo.io",
+      company:       "Elite Power Electrical Contractor",
+      tier:          "A",
+      contact:       "Mark Bowers",
+      title:         "Operations Manager",
+      email:         "",
+      phone:         "(281) 940-8984",
+      address:       "19631 Becker Rd, Hockley, TX 77447",
+      website:       "https://elitepowerec.com",
+      segment:       "cat-electrical",
+      employees:     24,
+      fr_employees:  20,
+      score:         3.0,
+      notes:         "Elite Power doubled its headcount over the past 24 months — growing that fast means new electricians in the field who need compliant arc-rated gear on day one. AXE's no-minimum model means they order exactly what they need for each hire.",
+      draft_subject: "",
+      draft_text:    ""
     },
     {
-      source:       "Apollo.io",
-      company:      "Powerhouse Electrical Services, Inc.",
-      tier:         "A",
-      contact:      "Kurt Steen",
-      title:        "General Manager",
-      email:        "",
-      phone:        "(512) 832-8900",
-      address:      "1901 Waukesha Dr, Pflugerville, TX 78660",
-      website:      "https://powerhouse-es.com",
-      segment:      "cat-electrical",
-      employees:    65,
-      fr_employees: 52,
-      score:        2.5,
-      notes:        "Family-owned electrical contractor with 50+ field electricians across Central Texas and San Antonio. Included for regional volume coverage; AXE's no-contract, no-minimum model is a natural cost-reduction angle during a period of team rightsizing."
+      source:        "Apollo.io",
+      company:       "Powerhouse Electrical Services, Inc.",
+      tier:          "A",
+      contact:       "Kurt Steen",
+      title:         "General Manager",
+      email:         "",
+      phone:         "(512) 832-8900",
+      address:       "1901 Waukesha Dr, Pflugerville, TX 78660",
+      website:       "https://powerhouse-es.com",
+      segment:       "cat-electrical",
+      employees:     65,
+      fr_employees:  52,
+      score:         2.5,
+      notes:         "Family-owned electrical contractor with 50+ field electricians across Central Texas and San Antonio. Included for regional volume coverage; AXE's no-contract, no-minimum model is a natural cost-reduction angle during a period of team rightsizing.",
+      draft_subject: "",
+      draft_text:    ""
     },
     {
-      source:       "Apollo.io",
-      company:      "Settle Muter Electric",
-      tier:         "A",
-      contact:      "Canaan Walker",
-      title:        "Safety Manager",
-      email:        "cwalker@settlemuter.com",
-      phone:        "(614) 866-7554",
-      address:      "711 Claycraft Rd, Columbus, OH 43219",
-      website:      "https://settlemuter.com",
-      segment:      "cat-electrical",
-      employees:    73,
-      fr_employees: 60,
-      score:        3.75,
-      notes:        "Canaan Walker stepped into the Safety Manager role in October 2025 — a natural entry point to review and update FR compliance for 60+ industrial electricians. SME does commercial, industrial, and medium/high-voltage work where NFPA 70E enforcement is strict."
+      source:        "Apollo.io",
+      company:       "Settle Muter Electric",
+      tier:          "A",
+      contact:       "Canaan Walker",
+      title:         "Safety Manager",
+      email:         "cwalker@settlemuter.com",
+      phone:         "(614) 866-7554",
+      address:       "711 Claycraft Rd, Columbus, OH 43219",
+      website:       "https://settlemuter.com",
+      segment:       "cat-electrical",
+      employees:     73,
+      fr_employees:  60,
+      score:         3.75,
+      notes:         "Canaan Walker stepped into the Safety Manager role in October 2025 — a natural entry point to review and update FR compliance for 60+ industrial electricians. SME does commercial, industrial, and medium/high-voltage work where NFPA 70E enforcement is strict.",
+      draft_subject: "FR compliance for Settle Muter's field crews — NFPA 70E + NFPA 2112, no rental contract",
+      draft_text:    "Canaan,\n\nI noticed you stepped into the Safety Manager role at Settle Muter Electric last October. Congratulations. Taking on FR compliance for 60+ field electricians working inside chemical plants, refineries, and industrial facilities is a real responsibility, and I wanted to reach out early while you're still building out your compliance program.\n\nAXE Work Wear FR garments are dual-certified: NFPA 70E compliant for arc flash protection and UL Classified to NFPA 2112 for flash fire hazard. Most FR vendors cover one standard. When your crews are inside petrochemical facilities that require both, you need documentation that covers both. AXE has it.\n\nA few things that make AXE different for a contractor like Settle Muter:\n\n• No rental contract. You own the gear outright. No weekly service fees, no route minimums, no pickup-and-delivery schedule.\n• Compliance docs ready. UL classification certificates and NFPA documentation available for ISNetworld, Avetta, and Veriforce prequalification submissions.\n• Full kit, one PO. FR shirts, jackets, jeans, and accessories. One vendor contact for your entire crew kit.\n• No minimum order. Order what you need when you need it. No account minimums.\n\nOSHA willful violation fines run up to $165,514 per incident. Having the documented compliance trail matters when an inspector shows up on a job site. AXE garments provide that paper trail.\n\nIf you want to see the spec sheet and pricing, I can send it over. Or browse the full FR line at axeworkwear.com.\n\nDoug Cox | General Sales Rep"
     },
     {
-      source:       "Apollo.io",
-      company:      "Hertzler Electric",
-      tier:         "A",
-      contact:      "Tim Hess",
-      title:        "Owner",
-      email:        "thess@hertzlerelectric.com",
-      phone:        "(717) 653-1152",
-      address:      "950 E Main St, Mount Joy, PA 17552",
-      website:      "https://hertzlerelectric.com",
-      segment:      "cat-electrical",
-      employees:    21,
-      fr_employees: 18,
-      score:        3.75,
-      notes:        "Hertzler's crews regularly work inside chemical plants, foundries, and food processing facilities — all environments requiring NFPA 70E and often NFPA 2112. Tim Hess is the direct buyer with 30+ years in the business and 17% headcount growth in the past 24 months."
+      source:        "Apollo.io",
+      company:       "Hertzler Electric",
+      tier:          "A",
+      contact:       "Tim Hess",
+      title:         "Owner",
+      email:         "thess@hertzlerelectric.com",
+      phone:         "(717) 653-1152",
+      address:       "950 E Main St, Mount Joy, PA 17552",
+      website:       "https://hertzlerelectric.com",
+      segment:       "cat-electrical",
+      employees:     21,
+      fr_employees:  18,
+      score:         3.75,
+      notes:         "Hertzler's crews regularly work inside chemical plants, foundries, and food processing facilities — all environments requiring NFPA 70E and often NFPA 2112. Tim Hess is the direct buyer with 30+ years in the business and 17% headcount growth in the past 24 months.",
+      draft_subject: "FR gear for Hertzler's crews in chemical plants and foundries — NFPA 70E + NFPA 2112",
+      draft_text:    "Tim,\n\nYou've been doing commercial and industrial electrical work since 1990 — you know that when your crews step into a chemical plant, foundry, or food processing facility, the customer's safety requirements aren't negotiable. FR clothing is a condition of access, and the certification requirements are strict.\n\nAXE Work Wear is an FR specialist. Every garment we make is NFPA 70E compliant AND UL Classified to NFPA 2112 — both standards on every piece of clothing. That dual certification is what gets your crew cleared to work inside facilities that run their own FR verification. Most FR vendors cover one standard. AXE covers both.\n\nFor a shop your size:\n\n• No order minimums — 18 people orders the same quality gear as a 500-person contractor\n• One vendor for the full kit — shirts, jackets, jeans, and accessories on one PO\n• UL classification certificates available immediately for your records\n• No rental contract — you own the gear outright\n\nSee the full line at axeworkwear.com or reply and I can send specs for your specific applications.\n\nDoug Cox | General Sales Rep"
     },
     {
-      source:       "Apollo.io",
-      company:      "Summit Electric Construction Inc.",
-      tier:         "A",
-      contact:      "Joseph Murray",
-      title:        "General Manager",
-      email:        "jmurray@summitelect.com",
-      phone:        "(215) 672-8300",
-      address:      "305 W Bristol Rd, Warminster, PA 18974",
-      website:      "https://summitelect.com",
-      segment:      "cat-electrical",
-      employees:    42,
-      fr_employees: 38,
-      score:        3.5,
-      notes:        "Summit employs 60–100 field electricians across commercial and industrial projects in PA, NJ, and DE — crews regularly work in arc flash environments. One vendor, one PO, no rental contract is the right angle for a 50-year-old family-owned shop."
+      source:        "Apollo.io",
+      company:       "Summit Electric Construction Inc.",
+      tier:          "A",
+      contact:       "Joseph Murray",
+      title:         "General Manager",
+      email:         "jmurray@summitelect.com",
+      phone:         "(215) 672-8300",
+      address:       "305 W Bristol Rd, Warminster, PA 18974",
+      website:       "https://summitelect.com",
+      segment:       "cat-electrical",
+      employees:     42,
+      fr_employees:  38,
+      score:         3.5,
+      notes:         "Summit employs 60–100 field electricians across commercial and industrial projects in PA, NJ, and DE — crews regularly work in arc flash environments. One vendor, one PO, no rental contract is the right angle for a 50-year-old family-owned shop.",
+      draft_subject: "FR compliance for Summit Electric's field crews — NFPA 70E covered, one vendor, no rental",
+      draft_text:    "Joseph,\n\nSummit has been running commercial and industrial electrical work across Bucks and Montgomery County for 50 years — with 60 to 100 electricians in the field on any given project, your FR clothing program is a real operational item, not an afterthought.\n\nAXE Work Wear is an FR specialist — our entire product line is flame resistant apparel, and every garment is NFPA 70E compliant AND UL Classified to NFPA 2112. For Summit's crew working in arc flash environments on commercial, industrial, and underground electrical jobs, that dual certification matters.\n\nWhere we're different from what you may be using now:\n\n• No rental contract — Summit owns the gear, no weekly service fees, no route minimums\n• Full kit from one vendor — shirts, jackets, jeans, accessories, one PO for the whole crew\n• NFPA compliance documentation available immediately for any inspection\n• No account minimums — order per project or per hire, whatever fits your workflow\n\nHappy to walk you through the product line or put together a spec sheet for your field crew applications. Full catalog at axeworkwear.com.\n\nDoug Cox | General Sales Rep"
     },
     {
-      source:       "Apollo.io",
-      company:      "5M CNC Metal Fabrication",
-      tier:         "B",
-      contact:      "Jason McKinney",
-      title:        "Owner/Manager",
-      email:        "",
-      phone:        "(972) 932-6077",
-      address:      "706 Rand Rd, Kaufman, TX 75142",
-      website:      "https://5mcnc.com",
-      segment:      "cat-welding",
-      employees:    5,
-      fr_employees: 5,
-      score:        2.5,
-      notes:        "Every worker at 5M CNC performs FR-required operations daily — welding, plasma cutting, and CNC fabrication in Kaufman, TX. Owner-operator direct buyer. No order minimums barrier — even a 5-person shop gets the same NFPA 2112 compliant gear as a 500-person contractor."
+      source:        "Apollo.io",
+      company:       "5M CNC Metal Fabrication",
+      tier:          "B",
+      contact:       "Jason McKinney",
+      title:         "Owner/Manager",
+      email:         "",
+      phone:         "(972) 932-6077",
+      address:       "706 Rand Rd, Kaufman, TX 75142",
+      website:       "https://5mcnc.com",
+      segment:       "cat-welding",
+      employees:     5,
+      fr_employees:  5,
+      score:         2.5,
+      notes:         "Every worker at 5M CNC performs FR-required operations daily — welding, plasma cutting, and CNC fabrication in Kaufman, TX. Owner-operator direct buyer. No order minimums barrier — even a 5-person shop gets the same NFPA 2112 compliant gear as a 500-person contractor.",
+      draft_subject: "",
+      draft_text:    ""
     },
     {
-      source:       "Apollo.io",
-      company:      "TENNILLE, INC. Industrial Metal Fabrication",
-      tier:         "B",
-      contact:      "Trey Guidry",
-      title:        "General Manager",
-      email:        "treyg@tennilletx.com",
-      phone:        "(409) 945-3451",
-      address:      "116 10th St S, Texas City, TX 77590",
-      website:      "https://tennilletx.com",
-      segment:      "cat-welding",
-      employees:    8,
-      fr_employees: 8,
-      score:        3.75,
-      notes:        "Tennille has been fabricating metal in Texas City's petrochemical corridor since 1904. Refinery and chemical plant customers require FR certification for all hot work on site. AXE's NFPA 2112 UL-classified gear is the credential that gets Tennille's crew cleared to work."
+      source:        "Apollo.io",
+      company:       "TENNILLE, INC. Industrial Metal Fabrication",
+      tier:          "B",
+      contact:       "Trey Guidry",
+      title:         "General Manager",
+      email:         "treyg@tennilletx.com",
+      phone:         "(409) 945-3451",
+      address:       "116 10th St S, Texas City, TX 77590",
+      website:       "https://tennilletx.com",
+      segment:       "cat-welding",
+      employees:     8,
+      fr_employees:  8,
+      score:         3.75,
+      notes:         "Tennille has been fabricating metal in Texas City's petrochemical corridor since 1904. Refinery and chemical plant customers require FR certification for all hot work on site. AXE's NFPA 2112 UL-classified gear is the credential that gets Tennille's crew cleared to work.",
+      draft_subject: "FR gear for Tennille's crew in Texas City — NFPA 2112 certified, no contracts",
+      draft_text:    "Trey,\n\nRunning a metal fab shop in Texas City puts Tennille right in the middle of the Gulf Coast petrochemical corridor. Your customers' refineries and chemical plants have strict FR requirements for anyone doing hot work on their sites — the certification has to be there before your crew sets foot on the job.\n\nAXE Work Wear makes FR gear specifically for fabrication and welding environments. Every garment is UL Classified to NFPA 2112 — the standard that refinery and chemical plant safety managers verify on the spot. We also cover NFPA 70E for any electrical exposure.\n\nFor a shop your size:\n\n• No order minimums — 8 people gets the same compliant gear as a 500-person contractor\n• No rental contract — your guys own their gear outright\n• Full kit from one place — shirts, jackets, jeans, all on one order\n• UL certification docs available for your customers' safety files\n\nCheck out the line at axeworkwear.com or shoot me a reply and I can pull specs for the applications you're doing.\n\nDoug Cox | General Sales Rep"
     },
     {
-      source:       "Apollo.io",
-      company:      "Graco Oilfield Services",
-      tier:         "C",
-      contact:      "Justin Butler",
-      title:        "Vice President Operations",
-      email:        "justin.butler@gracosvcs.com",
-      phone:        "(214) 618-3930",
-      address:      "5300 Town and Country Blvd, Frisco, TX 75034",
-      website:      "https://gracooilfieldservices.com",
-      segment:      "cat-oilgas",
-      employees:    210,
-      fr_employees: 170,
-      score:        4.0,
-      notes:        "Graco's fishing tools and well remediation crews work on active oilfield locations nationwide. Justin Butler (VP Ops, ex-Pioneer Natural Resources) understands procurement and operator prequalification. AXE's ISNetworld-ready NFPA documentation eliminates compliance friction across Graco's client base."
+      source:        "Apollo.io",
+      company:       "Graco Oilfield Services",
+      tier:          "C",
+      contact:       "Justin Butler",
+      title:         "Vice President Operations",
+      email:         "justin.butler@gracosvcs.com",
+      phone:         "(214) 618-3930",
+      address:       "5300 Town and Country Blvd, Frisco, TX 75034",
+      website:       "https://gracooilfieldservices.com",
+      segment:       "cat-oilgas",
+      employees:     210,
+      fr_employees:  170,
+      score:         4.0,
+      notes:         "Graco's fishing tools and well remediation crews work on active oilfield locations nationwide. Justin Butler (VP Ops, ex-Pioneer Natural Resources) understands procurement and operator prequalification. AXE's ISNetworld-ready NFPA documentation eliminates compliance friction across Graco's client base.",
+      draft_subject: "Reducing FR apparel costs for Graco's field workers — ISNetworld-ready compliance docs included",
+      draft_text:    "Justin,\n\nGraco's fishing tools and well remediation crews work on active oilfield locations across the U.S. — your 170+ field workers are in FR-required environments every shift, and the operator prequalification requirements through ISNetworld are not optional.\n\nAXE Work Wear works with oilfield services companies in the 200–500 employee range to consolidate FR procurement and reduce per-garment costs versus managed rental programs. Every AXE garment is NFPA 70E compliant AND UL Classified to NFPA 2112, and we provide UL classification certificates and NFPA compliance documentation formatted for ISNetworld, Avetta, and Veriforce prequalification packets — no chasing down certificates when an operator audit comes up.\n\nThe commercial terms are straightforward:\n\n• No rental contract — Graco owns the gear, no weekly service fees or route minimums\n• Direct pricing — no managed program markup, competitive with regional distributors\n• Full crew kit from one vendor — shirts, jackets, jeans, and accessories on one PO\n• No enterprise account minimums — order per project, per hire, or in bulk\n\nHappy to put together a cost comparison against your current program or walk through the product line. Full catalog at axeworkwear.com.\n\nDoug Cox | General Sales Rep"
     },
     {
-      source:       "Apollo.io",
-      company:      "1845 Oil Field Services",
-      tier:         "C",
-      contact:      "Jim Hansen",
-      title:        "VP Operations",
-      email:        "",
-      phone:        "(817) 441-9900",
-      address:      "1995 Ranger Hwy, Weatherford, TX 76088",
-      website:      "https://1845.com",
-      segment:      "cat-oilgas",
-      employees:    750,
-      fr_employees: 600,
-      score:        3.5,
-      notes:        "1845 runs 24/7 proppant logistics across active well sites — 600+ drivers and site personnel are inside FR-required wellsite perimeters every shift. At 750 employees, the cost savings vs. a managed rental program are significant. AXE's surge-ready supply handles fleet-wide outfitting with no long-term contract."
+      source:        "Apollo.io",
+      company:       "1845 Oil Field Services",
+      tier:          "C",
+      contact:       "Jim Hansen",
+      title:         "VP Operations",
+      email:         "",
+      phone:         "(817) 441-9900",
+      address:       "1995 Ranger Hwy, Weatherford, TX 76088",
+      website:       "https://1845.com",
+      segment:       "cat-oilgas",
+      employees:     750,
+      fr_employees:  600,
+      score:         3.5,
+      notes:         "1845 runs 24/7 proppant logistics across active well sites — 600+ drivers and site personnel are inside FR-required wellsite perimeters every shift. At 750 employees, the cost savings vs. a managed rental program are significant. AXE's surge-ready supply handles fleet-wide outfitting with no long-term contract.",
+      draft_subject: "",
+      draft_text:    ""
     },
     {
-      source:       "Apollo.io",
-      company:      "Thomas Oilfield Services",
-      tier:         "C",
-      contact:      "Joshua Banks",
-      title:        "Director of Procurement",
-      email:        "jbanks@thomasoilfieldservices.com",
-      phone:        "(512) 682-5299",
-      address:      "4250 SE Loop 281, Longview, TX 75602",
-      website:      "https://thomasoilfieldservices.com",
-      segment:      "cat-oilgas",
-      employees:    250,
-      fr_employees: 200,
-      score:        4.25,
-      notes:        "Joshua Banks stepped into Director of Procurement at Thomas in January 2026 — new procurement leaders typically review all vendor relationships in their first 90 days. Thomas operates across NM, East/West TX, and Louisiana with 200+ field workers in ISNetworld-managed environments where FR documentation is required."
+      source:        "Apollo.io",
+      company:       "Thomas Oilfield Services",
+      tier:          "C",
+      contact:       "Joshua Banks",
+      title:         "Director of Procurement",
+      email:         "jbanks@thomasoilfieldservices.com",
+      phone:         "(512) 682-5299",
+      address:       "4250 SE Loop 281, Longview, TX 75602",
+      website:       "https://thomasoilfieldservices.com",
+      segment:       "cat-oilgas",
+      employees:     250,
+      fr_employees:  200,
+      score:         4.25,
+      notes:         "Joshua Banks stepped into Director of Procurement at Thomas in January 2026 — new procurement leaders typically review all vendor relationships in their first 90 days. Thomas operates across NM, East/West TX, and Louisiana with 200+ field workers in ISNetworld-managed environments where FR documentation is required.",
+      draft_subject: "FR apparel for Thomas Oilfield's 200+ field workers — ISNetworld-ready docs, no rental contract",
+      draft_text:    "Joshua,\n\nYou stepped into the Director of Procurement role at Thomas in January — a natural time to take a fresh look at vendor relationships, including FR apparel. Thomas operates across New Mexico, East and West Texas, and Louisiana with 200+ field workers at ISNetworld-managed oilfield locations. FR compliance documentation is a condition of doing business with your operators.\n\nAXE Work Wear specializes in FR apparel for oilfield services companies in the 200–500 employee range. Every garment is NFPA 70E compliant AND UL Classified to NFPA 2112, and we provide UL classification certificates and NFPA compliance documentation formatted for ISNetworld, Avetta, and Veriforce prequalification packets. When an operator audit comes up, your compliance file is already current.\n\nOn the commercial side:\n\n• No rental contract — Thomas owns the gear, no weekly fees, no route commitments\n• Direct pricing — eliminates managed program markups, typically 15–20% below rental program per-garment cost\n• Full crew kit from one vendor — shirts, jackets, jeans, and accessories on one PO\n• Surge-ready supply — can outfit new hires or a crew expansion fast without enterprise sales cycle setup\n\nHappy to put together a line-item cost comparison or send product specs for your field applications. Full catalog at axeworkwear.com.\n\nDoug Cox | General Sales Rep"
     }
   ]
 };
@@ -1124,7 +970,8 @@ const SEGMENT_LABELS = {
 // ============================================================
 // STATE
 // ============================================================
-let currentLeads = [];
+let currentLeads  = [];
+let renderedLeads = [];
 let sortKey = "score";
 let sortDir = "desc";
 
@@ -1147,8 +994,7 @@ function populateDateDropdown() {
   sel.innerHTML = "";
   if (dates.length === 0) {
     const opt = document.createElement("option");
-    opt.value = "";
-    opt.textContent = "— No runs yet —";
+    opt.value = ""; opt.textContent = "— No runs yet —";
     sel.appendChild(opt);
     return;
   }
@@ -1186,7 +1032,6 @@ function applyFilters() {
     (l.contact  || "").toLowerCase().includes(searchTerm) ||
     (l.address  || "").toLowerCase().includes(searchTerm) ||
     (l.notes    || "").toLowerCase().includes(searchTerm) ||
-    (l.source   || "").toLowerCase().includes(searchTerm) ||
     (l.email    || "").toLowerCase().includes(searchTerm)
   );
 
@@ -1195,32 +1040,39 @@ function applyFilters() {
 }
 
 // ============================================================
-// SORTING
+// SORTING — 3 states: asc → desc → default (original order)
 // ============================================================
 function sortTable(key) {
   if (sortKey === key) {
-    sortDir = sortDir === "asc" ? "desc" : "asc";
+    if (sortDir === "asc")       { sortDir = "desc"; }
+    else if (sortDir === "desc") { sortDir = "none"; sortKey = ""; }
+    else                         { sortDir = "asc";  sortKey = key; }
   } else {
     sortKey = key;
-    sortDir = key === "score" ? "desc" : "asc";
+    sortDir = (key === "score" || key === "employees") ? "desc" : "asc";
   }
   sortAndRender();
   updateSortHeaders();
 }
 
 function sortAndRender() {
-  const sorted = currentLeads.slice().sort(function(a, b) {
-    let av = a[sortKey] || "";
-    let bv = b[sortKey] || "";
-    if (typeof av === "number" && typeof bv === "number") {
-      return sortDir === "asc" ? av - bv : bv - av;
-    }
-    av = String(av).toLowerCase();
-    bv = String(bv).toLowerCase();
-    if (av < bv) return sortDir === "asc" ? -1 : 1;
-    if (av > bv) return sortDir === "asc" ?  1 : -1;
-    return 0;
-  });
+  let sorted;
+  if (!sortKey || sortDir === "none") {
+    sorted = currentLeads.slice();
+  } else {
+    sorted = currentLeads.slice().sort(function(a, b) {
+      let av = a[sortKey] !== undefined ? a[sortKey] : "";
+      let bv = b[sortKey] !== undefined ? b[sortKey] : "";
+      if (typeof av === "number" && typeof bv === "number") {
+        return sortDir === "asc" ? av - bv : bv - av;
+      }
+      av = String(av).toLowerCase();
+      bv = String(bv).toLowerCase();
+      if (av < bv) return sortDir === "asc" ? -1 : 1;
+      if (av > bv) return sortDir === "asc" ?  1 : -1;
+      return 0;
+    });
+  }
   renderTable(sorted);
   updateStats(currentLeads);
 }
@@ -1234,7 +1086,9 @@ function updateSortHeaders() {
     const el = document.getElementById(id);
     if (!el) return;
     el.classList.remove("sorted-asc", "sorted-desc");
-    if (keyMap[id] === sortKey) el.classList.add(sortDir === "asc" ? "sorted-asc" : "sorted-desc");
+    if (keyMap[id] === sortKey && sortDir !== "none") {
+      el.classList.add(sortDir === "asc" ? "sorted-asc" : "sorted-desc");
+    }
   });
 }
 
@@ -1242,13 +1096,14 @@ function updateSortHeaders() {
 // RENDER
 // ============================================================
 function renderTable(leads) {
+  renderedLeads = leads;
   const tbody = document.getElementById("leadsBody");
   if (!leads || leads.length === 0) {
     tbody.innerHTML = '<tr><td colspan="9"><div class="no-results"><div class="no-results-icon">&#9888;</div><h3>No Leads Match</h3><p>Try adjusting your filters or selecting a different run date.</p></div></td></tr>';
     return;
   }
 
-  tbody.innerHTML = leads.map(function(l) {
+  tbody.innerHTML = leads.map(function(l, idx) {
     const scoreClass = l.score >= 4.5 ? "score-5" : l.score >= 3.5 ? "score-4" : l.score >= 2.5 ? "score-3" : l.score >= 1.5 ? "score-2" : "score-1";
     const tierClass  = "tier-" + (l.tier || "a").toLowerCase();
     const segLabel   = SEGMENT_LABELS[l.segment] || l.segment || "";
@@ -1261,12 +1116,12 @@ function renderTable(leads) {
       '<td><div class="company-name">' + escHtml(l.company || "—") + '</div>' + website + '</td>' +
       '<td><div class="contact-name">' + escHtml(l.contact || "—") + '</div>' +
            '<div class="contact-title">' + escHtml(l.title || "") + '</div>' + emailLink + phoneHtml + '</td>' +
-      '<td><div class="address-text">' + escHtml(l.address || "—") + '</div></td>' +
+      '<td><div class="address-text" style="font-size:12px;color:var(--text-body);">' + escHtml(l.address || "—") + '</div></td>' +
       '<td><span class="segment-tag">' + escHtml(segLabel) + '</span></td>' +
       '<td><div class="emp-total">' + (l.employees || "—") + '</div>' +
            '<div class="emp-fr">' + (l.fr_employees ? l.fr_employees + ' in FR' : "") + '</div></td>' +
-      '<td><div class="source-text">' + escHtml(l.source || "—") + '</div></td>' +
-      '<td><div class="notes-text">' + escHtml(l.notes || "—") + '</div></td>' +
+      '<td><div class="notes-truncated">' + escHtml(l.notes || "—") + '</div></td>' +
+      '<td style="text-align:center;vertical-align:middle;"><button class="more-btn" onclick="openLeadModal(' + idx + ')">More</button></td>' +
       '</tr>';
   }).join("");
 }
@@ -1283,6 +1138,110 @@ function updateStats(leads) {
   document.getElementById("statTierC").textContent    = leads.filter(l => l.tier === "C").length;
   document.getElementById("statAvgScore").textContent = avg;
 }
+
+// ============================================================
+// LEAD DETAIL MODAL
+// ============================================================
+function openLeadModal(idx) {
+  const l = renderedLeads[idx];
+  if (!l) return;
+
+  const segLabel   = SEGMENT_LABELS[l.segment] || l.segment || "";
+  const tierClass  = "tier-" + (l.tier || "a").toLowerCase();
+  const scoreClass = l.score >= 4.5 ? "score-5" : l.score >= 3.5 ? "score-4" : l.score >= 2.5 ? "score-3" : l.score >= 1.5 ? "score-2" : "score-1";
+
+  const websiteHtml   = l.website  ? '<a href="' + escHtml(l.website) + '" target="_blank" rel="noopener">' + escHtml(shortenUrl(l.website)) + '</a>' : '—';
+  const emailHtml     = l.email    ? '<a href="mailto:' + escHtml(l.email) + '">' + escHtml(l.email) + '</a>' : '<span style="color:var(--text-muted);font-style:italic;">No verified email — phone outreach only</span>';
+  const phoneHtml     = l.phone    ? escHtml(l.phone) : '—';
+
+  // Email draft section
+  let draftSection;
+  if (l.draft_subject && l.draft_text) {
+    draftSection =
+      '<div class="modal-email-box">' +
+        '<div class="modal-email-header">' +
+          '<div class="modal-email-field"><strong>To:</strong> ' + escHtml(l.email) + '</div>' +
+          '<div class="modal-email-field"><strong>From:</strong> Doug Cox &lt;Doug@ideaboss.io&gt;</div>' +
+          '<div class="modal-email-field"><strong>Subject:</strong> ' + escHtml(l.draft_subject) + '</div>' +
+        '</div>' +
+        '<div class="modal-email-body">' + escHtml(l.draft_text) + '</div>' +
+      '</div>';
+  } else {
+    draftSection =
+      '<div class="modal-email-box">' +
+        '<div class="modal-email-none">' +
+          '<strong>Phone outreach only — no email draft created</strong>' +
+          'No verified email address found in Apollo.io for this contact. Reach out by phone: ' + escHtml(l.phone || '—') +
+        '</div>' +
+      '</div>';
+  }
+
+  const html =
+    '<div class="modal-header">' +
+      '<div class="modal-company">' + escHtml(l.company || "—") + '</div>' +
+      '<div class="modal-header-meta">' +
+        '<span class="tier-badge ' + tierClass + '">Tier ' + escHtml(l.tier || "?") + '</span>' +
+        '<span class="score-badge ' + scoreClass + '" style="width:32px;height:32px;font-size:12px;">' + (l.score || "—") + '</span>' +
+        '<span class="segment-tag">' + escHtml(segLabel) + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="modal-body">' +
+
+      '<div class="modal-section">' +
+        '<div class="modal-section-label">Contact Information</div>' +
+        '<div class="modal-grid-2">' +
+          '<div><div class="modal-field-label">Name</div><div class="modal-field-value">' + escHtml(l.contact || "—") + '</div></div>' +
+          '<div><div class="modal-field-label">Title</div><div class="modal-field-value">' + escHtml(l.title || "—") + '</div></div>' +
+          '<div><div class="modal-field-label">Email</div><div class="modal-field-value">' + emailHtml + '</div></div>' +
+          '<div><div class="modal-field-label">Phone</div><div class="modal-field-value">' + phoneHtml + '</div></div>' +
+          '<div><div class="modal-field-label">Address</div><div class="modal-field-value">' + escHtml(l.address || "—") + '</div></div>' +
+          '<div><div class="modal-field-label">Website</div><div class="modal-field-value">' + websiteHtml + '</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="modal-section">' +
+        '<div class="modal-section-label">Qualification Details</div>' +
+        '<div class="modal-grid-2">' +
+          '<div><div class="modal-field-label">Total Employees</div><div class="modal-field-value">' + (l.employees || "—") + '</div></div>' +
+          '<div><div class="modal-field-label">FR-Exposed Workers</div><div class="modal-field-value">' + (l.fr_employees || "—") + '</div></div>' +
+          '<div><div class="modal-field-label">Composite Score</div><div class="modal-field-value"><strong>' + (l.score || "—") + ' / 5.0</strong></div></div>' +
+          '<div><div class="modal-field-label">Data Source</div><div class="modal-field-value">' + escHtml(l.source || "—") + '</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="modal-section">' +
+        '<div class="modal-section-label">Personalization Notes</div>' +
+        '<div class="modal-notes-text">' + escHtml(l.notes || "—") + '</div>' +
+      '</div>' +
+
+      '<div class="modal-section">' +
+        '<div class="modal-section-label">Outreach Email Draft</div>' +
+        draftSection +
+      '</div>' +
+
+    '</div>';
+
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("leadModal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeLeadModal() {
+  document.getElementById("leadModal").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function handleModalBackdropClick(e) {
+  if (e.target === document.getElementById("leadModal")) {
+    closeLeadModal();
+  }
+}
+
+// Close modal on Escape key
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeLeadModal();
+});
+
 
 // ============================================================
 // UTILITIES

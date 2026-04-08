@@ -108,10 +108,10 @@
 
 | Setting | Value |
 |---|---|
-| Leads Per Run | Exactly 25 |
-| Tier A (Sweet Spot) | 50% = 12-13 leads | 20-200 employees |
-| Tier B (Quick Wins) | 20% = 5 leads | 5-19 employees |
-| Tier C (Mid-Market) | 30% = 7-8 leads | 201-1,000 employees |
+| Leads Per Run | 30-35 (target 32; never fewer than 30, never more than 35) |
+| Tier A (Sweet Spot) | 50% = 15-18 leads | 20-200 employees |
+| Tier B (Quick Wins) | 20% = 6-7 leads | 5-19 employees |
+| Tier C (Mid-Market) | 30% = 9-11 leads | 201-1,000 employees |
 | Hard Employee Ceiling | 1,000 total employees |
 | Scoring Scale | 1-5 composite (4 factors averaged) |
 | Minimum Core Score | 3 (at least 60% of leads must score 3 or higher) |
